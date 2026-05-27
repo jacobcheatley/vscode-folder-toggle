@@ -1,0 +1,96 @@
+{
+  "name": "folder-toggle",
+  "displayName": "Folder Toggle",
+  "description": "Checkbox checklist to include/exclude folders in a multiroot .code-workspace.",
+  "version": "0.0.1",
+  "publisher": "jacobcheatley",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.code-workspace"
+  ],
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "folderToggle.view",
+          "name": "Workspace Folders",
+          "icon": "media/folder-toggle.svg",
+          "contextualTitle": "Folder Toggle"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "folderToggle.view",
+        "contents": "Folder Toggle needs an open multiroot workspace (.code-workspace file).\nOpen one, then add folders to the \"folderToggle.folders\" list in its settings.\n[Add All Workspace Folders](command:folderToggle.registerAllFolders)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "folderToggle.registerAllFolders",
+        "title": "Add All Workspace Folders",
+        "category": "Folder Toggle",
+        "icon": "$(add)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "folderToggle.registerAllFolders",
+          "when": "view == folderToggle.view",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Folder Toggle",
+      "properties": {
+        "folderToggle.folders": {
+          "type": "array",
+          "scope": "window",
+          "markdownDescription": "Canonical, ordered list of toggleable folders for this multiroot workspace. A folder is *active* when its `path` also appears in the top-level `folders` array; the checklist toggles entries in and out of `folders`. Folders added to the workspace but missing here are auto-registered.",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Display label shown in the checklist (may include emoji)."
+              },
+              "path": {
+                "type": "string",
+                "description": "Workspace-relative folder path, matching a workspace `folders` entry path."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "test": "vitest run",
+    "vscode:prepublish": "node esbuild.js --production"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/vscode": "^1.120.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.7"
+  }
+}
