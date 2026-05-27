@@ -55,6 +55,25 @@ Seed the list by either:
 Here `.tasks` and `tester` are active; `ingest` and `orchestrator` are registered but
 toggled off.
 
+## Install locally (without publishing)
+
+Build a `.vsix` and install it into your normal VS Code — no marketplace needed:
+
+```bash
+npm install
+npm run package          # builds folder-toggle-0.0.1.vsix
+code --install-extension folder-toggle-0.0.1.vsix
+```
+
+Then reload/restart VS Code. Alternatively, in the Extensions view (`Ctrl/Cmd+Shift+X`)
+use the `⋮` menu → **Install from VSIX…** and pick the file.
+
+Requires VS Code ≥ 1.120. To remove it later:
+
+```bash
+code --uninstall-extension jacobcheatley.folder-toggle
+```
+
 ## Development
 
 ```bash
