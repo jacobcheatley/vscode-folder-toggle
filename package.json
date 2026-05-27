@@ -4,11 +4,28 @@
   "description": "Checkbox checklist to include/exclude folders in a multiroot .code-workspace.",
   "version": "0.0.1",
   "publisher": "jacobcheatley",
+  "author": "Jacob Cheatley",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacobcheatley/vscode-folder-toggle.git"
+  },
+  "homepage": "https://github.com/jacobcheatley/vscode-folder-toggle#readme",
+  "bugs": {
+    "url": "https://github.com/jacobcheatley/vscode-folder-toggle/issues"
+  },
   "engines": {
     "vscode": "^1.120.0"
   },
   "categories": [
     "Other"
+  ],
+  "keywords": [
+    "multiroot",
+    "workspace",
+    "folders",
+    "monorepo",
+    "toggle"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
